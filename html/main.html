@@ -1,0 +1,123 @@
+<!--! Project RUNO -->
+
+<!--* Veebirakendus, mis võimaldab võrrelda väärismetallide -->
+<!--* ja aktsiate ajaloolist kasumit/kahjumit ning näha, * kui palju oleks algne -->
+<!--* investeering tänaseks väärt. Samuti välja selgitada, kas oliksid kasumis rohkem -->
+<!--* väärismetallisse * investeeringuga või pigem aktsiasse -->
+
+<!--* Autorid: Roland Kutsei, Kevin Reinberg -->
+
+<!--? Kasutatud allikad: -->
+<!--? MDN: https://developer.mozilla.org/en-US/ -->
+<!--? Claude AI: https://claude.ai -->
+<!--? Icons: https://icons8.com/icons -->
+<!--? Drop-down: https://www.w3schools.com/css/tryit.asp?filename=trycss_dropdown_button-->
+
+<!--? Tehisaru kasutamine: -->
+<!--? CSS puhul oli kasutatud AI abi CSS-i omaduste(properties) otsimiseks, meelde tuletamiseks, kuna see on effektiivseim viis, -->
+<!--? kuidas neid leida. Muus osas on CSS, HTML(täielikult) kirjutatud iseseisvalt. -->
+
+<!--! KEVIN -->
+<!-- -->
+
+<!doctype html>
+<html lang="et"> <!--muutsin en pealt et peale! --> 
+
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../css/main-dropdown.css" /> <!-- sain css tööle-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Runo</title>
+  </head>
+
+  <body>
+
+    <header class="background-color-primary">
+      <h1>&dollar;&dollar; InveSim</h1>
+    </header>
+
+    <main class="tables-wrapper">
+
+      <section class="table-1">
+        <div class="table background-color-primary shadow"> 
+          <div class="table-header background-color-secondary">Sisendväli</div>
+          
+          <div class="button-div">
+            <div class="dropdown">
+              <button type="button" class="button dropbtn input-background-color shadow">Väärismetallid</button>
+              <div class="dropdown-content shadow">
+                <a href="#">Kuld</a>
+                <a href="#">Hõbe</a>
+                <a href="#">Plaatina</a>
+                <a href="#">Palladium</a>
+                <a href="#" class="reset-option">Tühista valik</a>
+              </div>
+            </div>
+
+            <div class="dropdown">
+              <button type="button" class="button dropbtn input-background-color shadow">Aktsiad</button>
+              <div class="dropdown-content shadow">
+                <a href="#">AAPL</a>
+                <a href="#">MSFT</a>
+                <a href="#">GOOGL</a>
+                <a href="#">AMZN</a>
+                <a href="#" class="reset-option">Tühista valik</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-div">
+            <p class="stag-text">Alguskuupäev</p>
+            <input type="date" id="start-date" class="input input-background-color shadow" />
+            <p class="stag-text">Lõppkuupäev</p>
+            <input type="date" id="end-date" class="input input-background-color shadow" />
+            <p class="stag-text">Investeeritav summa</p>
+            <input type="text" id="invest-amount" inputmode="decimal" class="input input-background-color shadow" placeholder=". . ." />
+          </div>
+          <button class="button calc-button shadow">Arvuta</button>
+
+        </div>
+      </section>
+
+      <section class="table-2">
+        <div class="table background-color-primary shadow"> 
+          <div class="table-header background-color-secondary">Väljundväli</div>
+          <div class="button-div">
+            <div class="stat-box background-color-secondary">
+              <p class="stat-label">Investeeritud</p>
+              <p class="stat-value" id="invested-value"></p>
+            </div>
+            <div class="stat-box background-color-secondary">
+              <p class="stat-label">Lõppväärtus</p>
+              <p class="stat-value" id="final-value"></p>
+            </div>
+            <div class="stat-box background-color-secondary">
+              <p class="stat-label">Muutus</p>
+              <p class="stat-value" id="change-value"></p>
+            </div>
+          </div>
+
+          <div class="graph-box input-background-color" id="graph-container"></div>
+
+          <div class="empty-box"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="background-color-primary">
+      <div class="footer-info">
+        <h2>Meist</h2>
+        <span class="footer-divider"></span>
+        <div class="footer-specifications">
+          <p>Programmeerimine (LTAT.03.001)</p>
+          <p>Projekt Runo</p>
+          <p>Kaasautorid Kevin Reinberg ja Roland Kutsei</p>
+        </div>
+      </div>
+      <span id="location">Tartu 2026</span>
+    </footer>
+
+  <script src="../js/main.js"></script>
+  </body>
+</html>
