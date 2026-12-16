@@ -2,7 +2,7 @@
 
 Tere!
 
-Tegemist on veebilehe projektiga Runo programmeerimise kursuses. Veebileht on olemuselt investeerimise simulaator, kus kasutaja saab ülevaate valitud varaklasside väärtustest maailmaturul ning saab võimaluse ise simuleerida läbi investeerimine etteantud ajavahemikul. 
+Tegemist on InveSim programmiga Programmeerimine (LTAT.03.001) kursusel. Programm on olemuselt investeerimise simulaator, kus kasutaja saab ülevaate valitud varaklasside väärtustest maailmaturul ning saab võimaluse ise simuleerida läbi investeerimine etteantud ajavahemikul. 
 
 ## Disain
 
