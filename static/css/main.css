@@ -1,4 +1,3 @@
-
 /*! Project RUNO  */
 
 /* * Veebirakendus, mis võimaldab võrrelda väärismetallide ja aktsiate ajaloolist kasumit/kahjumit ning näha,
@@ -23,7 +22,7 @@
   --highlight-primary: #2c496b;
   --text-color-primary: #fff;
   --background-color: #202428;
-  --input-background-color-off: #445B76;
+  --input-background-color-off: #445b76;
   --input-background-color-on: #3b4e64;
 }
 
@@ -131,7 +130,9 @@ main {
   width: 100%;
 }
 
-.table-1, .table-2 { /* Shared layout properties */
+.table-1,
+.table-2 {
+  /* Shared layout properties */
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -164,7 +165,7 @@ main {
 
     /* selected option */
     .button:hover:not(.disabled) {
-        background-color: var(--input-background-color-on);
+      background-color: var(--input-background-color-on);
     }
 
     .dropdown.selected .button {
@@ -172,7 +173,8 @@ main {
     }
 
     /* other option locked */
-    .dropdown.locked .button, .button:disabled {
+    .dropdown.locked .button,
+    .button:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
@@ -262,7 +264,6 @@ main {
   justify-content: space-between;
   gap: 0.5rem;
 
-
   .input {
     width: 100%;
     height: 3.5rem;
@@ -277,10 +278,11 @@ main {
     color-scheme: dark;
   }
 
-    .input:hover, .input:focus {
-      outline: none;
-      background-color: var(--input-background-color-on);
-    }
+  .input:hover,
+  .input:focus {
+    outline: none;
+    background-color: var(--input-background-color-on);
+  }
 }
 
 .table-2 {
@@ -310,7 +312,7 @@ main {
     }
   }
 
-  .graph-box {
+  /* .graph-box {
     flex: 2;
     padding: 0.5rem 0.5rem;
     display: flex;
@@ -320,7 +322,7 @@ main {
     font-size: clamp(0.9rem, 1.25vw, 1.5rem);
     border-radius: calc(15px - 0.5rem);
     border: 1px solid rgb(255, 255, 255);
-  }
+  } */
 
   .empty-box {
     flex: 1;
@@ -328,25 +330,25 @@ main {
     padding: 0.5rem;
   }
 }
-  
-  .table .table-button {
-    height: 5rem;
-    width: 5rem;
-    margin-top: 0.5rem;
-    margin-left: 0.5rem;
-    border-radius: calc(15px - 0.5rem);
-    /* position: relative;
+
+.table .table-button {
+  height: 5rem;
+  width: 5rem;
+  margin-top: 0.5rem;
+  margin-left: 0.5rem;
+  border-radius: calc(15px - 0.5rem);
+  /* position: relative;
     top: 10px;
     left: 10px; */
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    span {
-      position: relative;
-      font-size: clamp(2rem, 4vw, 3rem);
-    }
+  span {
+    position: relative;
+    font-size: clamp(2rem, 4vw, 3rem);
   }
+}
 
 footer {
   margin-top: auto;
@@ -384,4 +386,10 @@ footer {
     top: 2rem;
     left: 1rem;
   }
+}
+.graph-box iframe {
+  width: 100%;
+  /* height: 500px; */
+  height: 800px;
+  border: none;
 }
