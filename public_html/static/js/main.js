@@ -116,25 +116,36 @@ amountInput.addEventListener("input", () => {
 
 // ok //
 
-document.querySelector(".calc-button").addEventListener("click", () => {
+document.querySelector(".calc-button").addEventListener("click", async () => {
   const valitudNupp = document.querySelector(".dropdown.selected .dropbtn");
-  const algus = document.getElementById("start-date").value;
-  const lopp = document.getElementById("end-date").value;
-  const summa = document.getElementById("invest-amount").value;
+  const start = document.getElementById("start-date").value;
+  const end = document.getElementById("end-date").value;
+  const total = document.getElementById("invest-amount").value;
 
-  if (!valitudNupp || !algus || !lopp || !summa) {
-    alert("Palun täitke kõik väljad!"); // Tuletab kasutajale meelde, et kõik väljad tuleb täita //
+  if (!valitudNupp || !start || !end || !total) {
+    alert("Palun täitke kõik väljad!");
     return;
   }
 
   const params = new URLSearchParams({
     investment: valitudNupp.textContent.trim(),
-    start: algus,
-    end: lopp,
-    total: summa,
+    start,
+    end,
+    total,
   });
 
-  window.location.search = params.toString();
+  const vastus = await fetch(`cgi-bin/api.py?${params.toString()}`);
+  const andmed = await vastus.json();
+
+  if (!vastus.ok) {
+    alert(andmed.viga || "Arvutamisel tekkis viga");
+    return;
+  }
+
+  document.getElementById("invested-value").textContent = andmed.investeeritud;
+  document.getElementById("final-value").textContent = andmed.endvaartus;
+  document.getElementById("change-value").textContent = andmed.muutus;
+  document.getElementById("graph-container").innerHTML = andmed.tabel_html;
 });
 
 // ok //

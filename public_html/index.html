@@ -1,9 +1,9 @@
 <!--! Project RUNO -->
 
 <!--* Veebirakendus, mis võimaldab võrrelda väärismetallide -->
-<!--* ja aktsiate ajaloolist kasumit/kahjumit ning näha, * kui palju oleks algne -->
-<!--* investeering tänaseks väärt. Samuti välja selgitada, kas oliksid kasumis rohkem -->
-<!--* väärismetallisse * investeeringuga või pigem aktsiasse -->
+<!--* ja aktsiate ajaloolist kasumit/kahjumit ning näha, kui palju oleks algne -->
+<!--* investeering tänaseks väärt. Samuti välja selgitada, kas oleksid kasumis rohkem -->
+<!--* väärismetallisse investeeringuga või pigem aktsiasse. -->
 
 <!--* Autorid: Roland Kutsei, Kevin Reinberg -->
 
@@ -11,22 +11,20 @@
 <!--? MDN: https://developer.mozilla.org/en-US/ -->
 <!--? Claude AI: https://claude.ai -->
 <!--? Icons: https://icons8.com/icons -->
-<!--? Drop-down: https://www.w3schools.com/css/tryit.asp?filename=trycss_dropdown_button-->
+<!--? Drop-down: https://www.w3schools.com/css/tryit.asp?filename=trycss_dropdown_button -->
 
 <!--? Tehisaru kasutamine: -->
-<!--? CSS puhul oli kasutatud AI abi CSS-i omaduste(properties) otsimiseks, meelde tuletamiseks, kuna see on effektiivseim viis, -->
-<!--? kuidas neid leida. Muus osas on CSS, HTML(täielikult) kirjutatud iseseisvalt. -->
+<!--? CSS puhul oli kasutatud AI abi CSS-i omaduste (properties) otsimiseks ja meelde tuletamiseks, -->
+<!--? kuna see on efektiivseim viis nende leidmiseks. Muus osas on CSS ja HTML kirjutatud iseseisvalt. -->
 
 <!--! KEVIN -->
-<!-- -->
 
 <!doctype html>
-<html lang="et"> <!--muutsin en pealt et peale! --> 
-
+<html lang="et">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="../static/css/main.css" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="static/css/main.css" />
     <title>Runo</title>
   </head>
 
@@ -37,9 +35,9 @@
 
     <main class="tables-wrapper">
       <section class="table-1">
-        <div class="table background-color-primary shadow"> 
+        <div class="table background-color-primary shadow">
           <div class="table-header background-color-secondary">Sisendväli</div>
-          
+
           <div class="button-div">
             <div class="dropdown">
               <button type="button" class="button dropbtn input-background-color shadow">Toorained</button>
@@ -67,44 +65,45 @@
 
           <div class="input-div">
             <p class="stag-text">Alguskuupäev</p>
-            <input type="date" id="start-date" class="input input-background-color shadow" 
-                  value="{{tulemus.start if tulemus.start else ''}}" />
+            <input type="date" id="start-date" class="input input-background-color shadow" />
+
             <p class="stag-text">Lõppkuupäev</p>
-            <input type="date" id="end-date" class="input input-background-color shadow" 
-                  value="{{tulemus.end if tulemus.end else ''}}" />
+            <input type="date" id="end-date" class="input input-background-color shadow" />
+
             <p class="stag-text">Investeeritav summa</p>
-            <input type="text" id="invest-amount" inputmode="decimal" class="input input-background-color shadow" placeholder=". . ." 
-                  value="{{tulemus.total if tulemus.total else ''}}" />
+            <input
+              type="text"
+              id="invest-amount"
+              inputmode="decimal"
+              class="input input-background-color shadow"
+              placeholder=". . ."
+            />
           </div>
-          <button class="button calc-button shadow">Arvuta</button>
+
+          <button type="button" class="button calc-button shadow">Arvuta</button>
         </div>
       </section>
 
       <section class="table-2">
-        <div class="table background-color-primary shadow"> 
+        <div class="table background-color-primary shadow">
           <div class="table-header background-color-secondary">Väljundväli</div>
+
           <div class="button-div">
             <div class="stat-box background-color-secondary">
               <p class="stat-label">Investeeritud</p>
-              <p class="stat-value" id="invested-value">{{ tulemus.total if tulemus else '' }}</p>
+              <p class="stat-value" id="invested-value"></p>
             </div>
             <div class="stat-box background-color-secondary">
               <p class="stat-label">Lõppväärtus</p>
-              <p class="stat-value" id="final-value">{{ tulemus.endvalue if tulemus.endvalue else '' }}</p>
+              <p class="stat-value" id="final-value"></p>
             </div>
             <div class="stat-box background-color-secondary">
               <p class="stat-label">Muutus</p>
-              <p class="stat-value" id="change-value">{{ tulemus.change if tulemus.change else '' }}</p>
+              <p class="stat-value" id="change-value"></p>
             </div>
           </div>
-          <div class="graph-box input-background-color" id="graph-container">
-            {% if tulemus %}
-              <iframe 
-                src="/graafik?investment={{ tulemus.investment }}&start={{ tulemus.start }}&end={{ tulemus.end}}&total={{ tulemus.total }}"
-                title="Graafik"></iframe>
-              </iframe>
-              {% endif %}
-            </div>
+
+          <div class="graph-box input-background-color" id="graph-container"></div>
           <div class="empty-box"></div>
         </div>
       </section>
@@ -123,6 +122,6 @@
       <span id="location">Tartu 2026</span>
     </footer>
 
-  <script src="../static/js/main.js"></script>
+    <script src="static/js/main.js"></script>
   </body>
 </html>
