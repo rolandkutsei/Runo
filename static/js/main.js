@@ -5,7 +5,7 @@
 /* Tehisaru kasutamine */ 
 /* On kasutatud Google Gemini ja VS Code Copilot AI */
 
-/*Drop-down menu function where if one option is chosen, the other is locked down.*/
+/*Rippmenüü funktsioon, kus kui üks valik on valitud, lukustatakse teine */
 
 const dropdowns = document.querySelectorAll(".dropdown");
 
@@ -114,7 +114,7 @@ amountInput.addEventListener("input", () => {
   }
 });
 
-// ok //
+// Tuleb kontrollida, kas kasutaja on valinud kõik vajalikud väljad
 
 document.querySelector(".calc-button").addEventListener("click", () => {
   const valitudNupp = document.querySelector(".dropdown.selected .dropbtn");
@@ -137,11 +137,12 @@ document.querySelector(".calc-button").addEventListener("click", () => {
   window.location.search = params.toString();
 });
 
-// ok //
 
+//  Loeb brauseri aadressiribalt URLi parameetrid (nt ?investment=Kuld)
 const urlParams = new URLSearchParams(window.location.search);
 const valitudVara = urlParams.get("investment");
 
+// Kui URLis vara määratud, taastame rippmenüü oleku, teise osa lukustame
 if (valitudVara) {
   dropdowns.forEach((dropdown) => {
     const btn = dropdown.querySelector(".dropbtn");
@@ -151,17 +152,18 @@ if (valitudVara) {
 
     if (sobivValik) {
       btn.textContent = valitudVara;
-      dropdown.classList.add("selected");
+      dropdown.classList.add("selected"); // Märgime valiku valituks
     } else {
-      dropdown.classList.add("locked");
+      dropdown.classList.add("locked");   // Lukustame rippmenüü, et ei saaks valida kahte
       btn.disabled = true;
     }
   });
 }
 
+// Kui kuupäevaväljadel on lehe laadimisel juba väärtus, piirame teise kuupäeva valikut
 if (startDate.value) {
   endDate.min = startDate.value;
 }
 if (endDate.value) {
-  startDate.max = endDate.value;
+  startDate.max = endDate.value; // Alguskuupäev ei saa olla hilisem kui lõppkuupäev
 }
