@@ -5,7 +5,7 @@ from dash import Input, Output, dcc, html, Dash
 
 import stock_api as api
 
-app = Dash(name, url_base_pathname="/dash/")
+app = Dash(__name__, url_base_pathname="/dash/")
 app.layout = html.Div(
     [
         dcc.Location(id="url"),
@@ -45,5 +45,5 @@ def update_graph(search):
     return go.Figure(data=data, layout=layout)
 
 
-if name == "main":
-app.run()
+# if __name__ == "__main__":
+#     app.run()
