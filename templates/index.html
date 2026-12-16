@@ -25,31 +25,30 @@
 
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="../static/css/main.css" /> <!-- sain css tööle-->
+    <link rel="stylesheet" href="../static/css/main.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Runo</title>
   </head>
 
   <body>
-
     <header class="background-color-primary">
       <h1>&dollar;&dollar; InveSim</h1>
     </header>
 
     <main class="tables-wrapper">
-
       <section class="table-1">
         <div class="table background-color-primary shadow"> 
           <div class="table-header background-color-secondary">Sisendväli</div>
           
           <div class="button-div">
             <div class="dropdown">
-              <button type="button" class="button dropbtn input-background-color shadow">Väärismetallid</button>
+              <button type="button" class="button dropbtn input-background-color shadow">Toorained</button>
               <div class="dropdown-content shadow">
                 <a href="#">Kuld</a>
                 <a href="#">Hõbe</a>
                 <a href="#">Plaatina</a>
-                <a href="#">Palladium</a>
+                <a href="#">Vask</a>
+                <a href="#">Toornafta</a>
                 <a href="#" class="reset-option">Tühista valik</a>
               </div>
             </div>
@@ -68,14 +67,16 @@
 
           <div class="input-div">
             <p class="stag-text">Alguskuupäev</p>
-            <input type="date" id="start-date" class="input input-background-color shadow" />
+            <input type="date" id="start-date" class="input input-background-color shadow" 
+                  value="{{tulemus.start if tulemus.start else ''}}" />
             <p class="stag-text">Lõppkuupäev</p>
-            <input type="date" id="end-date" class="input input-background-color shadow" />
+            <input type="date" id="end-date" class="input input-background-color shadow" 
+                  value="{{tulemus.end if tulemus.end else ''}}" />
             <p class="stag-text">Investeeritav summa</p>
-            <input type="text" id="invest-amount" inputmode="decimal" class="input input-background-color shadow" placeholder=". . ." />
+            <input type="text" id="invest-amount" inputmode="decimal" class="input input-background-color shadow" placeholder=". . ." 
+                  value="{{tulemus.total if tulemus.total else ''}}" />
           </div>
           <button class="button calc-button shadow">Arvuta</button>
-
         </div>
       </section>
 
@@ -85,24 +86,28 @@
           <div class="button-div">
             <div class="stat-box background-color-secondary">
               <p class="stat-label">Investeeritud</p>
-              <p class="stat-value" id="invested-value"></p>
+              <p class="stat-value" id="invested-value">{{ tulemus.total if tulemus else '' }}</p>
             </div>
             <div class="stat-box background-color-secondary">
               <p class="stat-label">Lõppväärtus</p>
-              <p class="stat-value" id="final-value"></p>
+              <p class="stat-value" id="final-value">{{ tulemus.endvalue if tulemus.endvalue else '' }}</p>
             </div>
             <div class="stat-box background-color-secondary">
               <p class="stat-label">Muutus</p>
-              <p class="stat-value" id="change-value"></p>
+              <p class="stat-value" id="change-value">{{ tulemus.change if tulemus.change else '' }}</p>
             </div>
           </div>
-
-          <div class="graph-box input-background-color" id="graph-container"></div>
-
+          <div class="graph-box input-background-color" id="graph-container">
+            {% if tulemus %}
+              <iframe 
+                src="/graafik?investment={{ tulemus.investment }}&start={{ tulemus.start }}&end={{ tulemus.end}}&total={{ tulemus.total }}"
+                title="Graafik"></iframe>
+              </iframe>
+              {% endif %}
+            </div>
           <div class="empty-box"></div>
         </div>
       </section>
-
     </main>
 
     <footer class="background-color-primary">

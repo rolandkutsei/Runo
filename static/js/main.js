@@ -113,3 +113,55 @@ amountInput.addEventListener("input", () => {
     amountInput.value = value;
   }
 });
+
+// ok //
+
+document.querySelector(".calc-button").addEventListener("click", () => {
+  const valitudNupp = document.querySelector(".dropdown.selected .dropbtn");
+  const algus = document.getElementById("start-date").value;
+  const lopp = document.getElementById("end-date").value;
+  const summa = document.getElementById("invest-amount").value;
+
+  if (!valitudNupp || !algus || !lopp || !summa) {
+    alert("Palun täitke kõik väljad!"); // Tuletab kasutajale meelde, et kõik väljad tuleb täita //
+    return;
+  }
+
+  const params = new URLSearchParams({
+    investment: valitudNupp.textContent.trim(),
+    start: algus,
+    end: lopp,
+    total: summa,
+  });
+
+  window.location.search = params.toString();
+});
+
+// ok //
+
+const urlParams = new URLSearchParams(window.location.search);
+const valitudVara = urlParams.get("investment");
+
+if (valitudVara) {
+  dropdowns.forEach((dropdown) => {
+    const btn = dropdown.querySelector(".dropbtn");
+    const sobivValik = Array.from(dropdown.querySelectorAll(".dropdown-content a")).find(
+      (a) => !a.classList.contains("reset-option") && a.textContent.trim() === valitudVara
+    );
+
+    if (sobivValik) {
+      btn.textContent = valitudVara;
+      dropdown.classList.add("selected");
+    } else {
+      dropdown.classList.add("locked");
+      btn.disabled = true;
+    }
+  });
+}
+
+if (startDate.value) {
+  endDate.min = startDate.value;
+}
+if (endDate.value) {
+  startDate.max = endDate.value;
+}

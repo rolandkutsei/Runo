@@ -1,6 +1,13 @@
 import pandas as pd
 import yfinance as yf
 
+commodity_symbols = {
+    "Kuld": "GC=F",
+    "Hõbe": "SI=F",
+    "Plaatina": "PL=F",
+    "Vask": "HG=F",
+    "Toornafta": "CL=F",
+}
 
 def get_df(stock: str, interv: str, s: str, e: str, timeo: int = 10) -> pd.DataFrame:
     df = yf.Ticker(stock)
@@ -11,7 +18,7 @@ def get_df(stock: str, interv: str, s: str, e: str, timeo: int = 10) -> pd.DataF
 def get_sorted_df(dataframe: get_df) -> pd.DataFrame:
     sorted_df = dataframe.reset_index()[["Date", "Close"]]
     sorted_df["Date"] = sorted_df["Date"].dt.strftime("%Y-%m-%d")       #teeb algandmed puhtaks jättes kujule
-    sorted_df["Close"] = [round(value) for value in sorted_df["Close"]] # kuupäev (yyy-mm-dd) ja closing price
+    sorted_df["Close"] = [round(value) for value in sorted_df["Close"]] # kuupäev (yyyy-mm-dd) ja closing price
 
     return sorted_df
 
@@ -47,11 +54,17 @@ def get_lowest_price_info(df: get_sorted_df) -> tuple:
     return (date, price, percentage_i[-1], percentage) # leiame põhja
 
 
-def main() -> tuple:
-    data = get_df("AAPL", "1d", "2020-01-01", "2026-12-12", 10)
-    sorted_data = get_sorted_df(data) # kuidas se? pandas?
+def main(investment: str, start: str, end: str, total: float = 0.0) -> tuple:
+    commodity = commodity_symbols.get(investment, investment) 
+    
+    data = get_df(commodity, "1d", start, end, total)
+    sorted_data = get_sorted_df(data)
     fluctuations = get_fluctuation(sorted_data)
     add_fluctuations_to_df(fluctuations, sorted_data)
+    
+    if total > 0:
+        sorted_data["Value"] = [round(total * (1 + pct / 100), 2) for pct in fluctuations]
+    
     highest_info = get_highest_price_info(sorted_data)
     lowest_info = get_lowest_price_info(sorted_data) 
 
