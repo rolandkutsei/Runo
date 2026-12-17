@@ -15,7 +15,8 @@ Koostöö sujub hästi: arutame regulaarselt projekti funktsioonide ja toimimise
 
 ## Lõppversioon:
 
-xxx
+Valminud on lõppversioon programmist. Tehisaru kasutasime õpieesmärkidel, vigade parandamisel ja selgituste andmisel.
+Programmi kõik töötav kood asub harus "Versiooni-haldus"
 
 ## Tehisaru kasutuspoliitika:
 
