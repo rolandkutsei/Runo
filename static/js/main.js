@@ -1,11 +1,10 @@
 /* Projekt Runo */
+/* Kevin Reinberg ja Roland Kutsei */
 
-/* Kevin */
-
-/* Tehisaru kasutamine */
+/* Tehisaru kasutamine */ 
 /* On kasutatud Google Gemini ja VS Code Copilot AI */
 
-/*Drop-down menu function where if one option is chosen, the other is locked down.*/
+/*Rippmenüü funktsioon, kus kui üks valik on valitud, lukustatakse teine */
 
 const dropdowns = document.querySelectorAll(".dropdown");
 
