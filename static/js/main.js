@@ -2,60 +2,60 @@
 
 /* Kevin */
 
-/* Tehisaru kasutamine */ 
+/* Tehisaru kasutamine */
 /* On kasutatud Google Gemini ja VS Code Copilot AI */
 
 /*Drop-down menu function where if one option is chosen, the other is locked down.*/
 
 const dropdowns = document.querySelectorAll(".dropdown");
 
-    dropdowns.forEach((dropdown) => {
-      const btn = dropdown.querySelector(".dropbtn");
-      const defaultText = btn.textContent.trim();
+dropdowns.forEach((dropdown) => {
+  const btn = dropdown.querySelector(".dropbtn");
+  const defaultText = btn.textContent.trim();
 
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (dropdown.classList.contains("locked")) return;
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (dropdown.classList.contains("locked")) return;
 
+    dropdowns.forEach((d) => {
+      if (d !== dropdown) d.classList.remove("open");
+    });
+
+    dropdown.classList.toggle("open");
+  });
+
+  dropdown.querySelectorAll(".dropdown-content a").forEach((option) => {
+    option.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      if (option.classList.contains("reset-option")) {
+        btn.textContent = defaultText;
+        dropdown.classList.remove("selected", "open");
         dropdowns.forEach((d) => {
-          if (d !== dropdown) d.classList.remove("open");
+          d.classList.remove("locked");
+          d.querySelector(".dropbtn").disabled = false;
         });
+        return;
+      }
 
-        dropdown.classList.toggle("open");
-      });
+      btn.textContent = option.textContent;
+      dropdown.classList.add("selected");
+      dropdown.classList.remove("open");
 
-      dropdown.querySelectorAll(".dropdown-content a").forEach((option) => {
-        option.addEventListener("click", (e) => {
-          e.preventDefault();
-
-          if (option.classList.contains("reset-option")) {
-            btn.textContent = defaultText;
-            dropdown.classList.remove("selected", "open");
-            dropdowns.forEach((d) => {
-              d.classList.remove("locked");
-              d.querySelector(".dropbtn").disabled = false;
-            });
-            return;
-          }
-
-          btn.textContent = option.textContent;
-          dropdown.classList.add("selected");
-          dropdown.classList.remove("open");
-
-          dropdowns.forEach((d) => {
-            if (d !== dropdown) {
-              d.classList.add("locked");
-              d.classList.remove("open", "selected");
-              d.querySelector(".dropbtn").disabled = true;
-            }
-          });
-        });
+      dropdowns.forEach((d) => {
+        if (d !== dropdown) {
+          d.classList.add("locked");
+          d.classList.remove("open", "selected");
+          d.querySelector(".dropbtn").disabled = true;
+        }
       });
     });
+  });
+});
 
-    window.addEventListener("click", () => {
-      dropdowns.forEach((d) => d.classList.remove("open"));
-    });
+window.addEventListener("click", () => {
+  dropdowns.forEach((d) => d.classList.remove("open"));
+});
 
 /* This makes sure the calendar works properly and that the end date is always after the start date */
 
@@ -145,8 +145,12 @@ const valitudVara = urlParams.get("investment");
 if (valitudVara) {
   dropdowns.forEach((dropdown) => {
     const btn = dropdown.querySelector(".dropbtn");
-    const sobivValik = Array.from(dropdown.querySelectorAll(".dropdown-content a")).find(
-      (a) => !a.classList.contains("reset-option") && a.textContent.trim() === valitudVara
+    const sobivValik = Array.from(
+      dropdown.querySelectorAll(".dropdown-content a"),
+    ).find(
+      (a) =>
+        !a.classList.contains("reset-option") &&
+        a.textContent.trim() === valitudVara,
     );
 
     if (sobivValik) {
