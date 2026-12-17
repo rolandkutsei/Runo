@@ -93,7 +93,7 @@
 
 body {
   min-height: 100vh;
-  height: 113vh;
+  height: 124vh;
   display: flex;
   flex-direction: column;
   background-color: var(--background-color);

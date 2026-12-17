@@ -89,7 +89,9 @@ def main(investment: str, start: str, end: str, total: float = 0.0) -> tuple:
 
     if total > 0:
         sorted_data["Value"] = [
-            round(total * (1 + pct / 100), 2) for pct in fluctuations
+            # round(total * (1 + pct / 100), 2) for pct in fluctuations
+            round((1 + pct / 100), 2)
+            for pct in fluctuations
         ]
 
     highest_info = get_highest_price_info(sorted_data)
