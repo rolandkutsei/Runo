@@ -1,6 +1,5 @@
 /* Projekt Runo */
-
-/* Kevin */
+/* Kevin Reinberg ja Roland Kutsei */
 
 /* Tehisaru kasutamine */ 
 /* On kasutatud Google Gemini ja VS Code Copilot AI */
