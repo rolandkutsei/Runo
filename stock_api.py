@@ -1,3 +1,8 @@
+# Projekt Runo
+# Autorid: Kevin Reinberg ja Roland Kutsei
+
+# pandas: https://pandas.pydata.org/docs/reference/io.html
+
 import pandas as pd
 import yfinance as yf
 
