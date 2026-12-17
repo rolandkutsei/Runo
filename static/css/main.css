@@ -1,4 +1,5 @@
 /*! Project RUNO  */
+/* Kevin Reinberg ja Roland Kutsei */
 
 /* * Veebirakendus, mis võimaldab võrrelda väärismetallide ja aktsiate ajaloolist kasumit/kahjumit ning näha,
 * kui palju oleks algne investeering tänaseks väärt. Samuti välja selgitada, kas oliksid kasumis rohkem väärismetallisse
@@ -15,7 +16,7 @@
 /* ? CSS puhul oli kasutatud AI abi CSS-i omaduste(properties) otsimiseks, meelde tuletamiseks, kuna see on effektiivseim viis,
 ? kuidas neid leida. Muus osas on CSS, HTML(täielikult) kirjutatud iseseisvalt. */
 
-/* Creating variables for the project */
+/* Projektile muutujate lisamine */
 :root {
   --color-primary: #446080;
   --color-secondary: #587392;
@@ -32,7 +33,7 @@
   padding: 0;
 }
 
-/* Def the classes that are used more than once */
+/* Klasside defineerimine, mida kasutame  */
 
 .background-color-primary {
   background-color: var(--color-primary);
@@ -163,7 +164,7 @@ main {
       cursor: pointer;
     }
 
-    /* selected option */
+    /* Valitud nupp */
     .button:hover:not(.disabled) {
       background-color: var(--input-background-color-on);
     }
@@ -172,7 +173,7 @@ main {
       background-color: var(--highlight-primary);
     }
 
-    /* other option locked */
+    /* teine valik lukuss */
     .dropdown.locked .button,
     .button:disabled {
       opacity: 0.5;
