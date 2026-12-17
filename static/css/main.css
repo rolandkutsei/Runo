@@ -1,4 +1,5 @@
 /*! Project RUNO  */
+/* Kevin Reinberg ja Roland Kutsei */
 
 /* * Veebirakendus, mis võimaldab võrrelda väärismetallide ja aktsiate ajaloolist kasumit/kahjumit ning näha,
 * kui palju oleks algne investeering tänaseks väärt. Samuti välja selgitada, kas oliksid kasumis rohkem väärismetallisse
@@ -15,7 +16,7 @@
 /* ? CSS puhul oli kasutatud AI abi CSS-i omaduste(properties) otsimiseks, meelde tuletamiseks, kuna see on effektiivseim viis,
 ? kuidas neid leida. Muus osas on CSS, HTML(täielikult) kirjutatud iseseisvalt. */
 
-/* Creating variables for the project */
+/* Projektile muutujate lisamine */
 :root {
   --color-primary: #446080;
   --color-secondary: #587392;
